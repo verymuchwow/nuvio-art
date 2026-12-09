@@ -1,0 +1,108 @@
+name: Fetch Nuvio art
+on:
+  push:
+    paths: ['.github/workflows/fetch-art.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download images
+        run: |
+          mkdir -p img
+          : > img/FAILED.txt
+          while read -r name url; do
+            [ -z "$name" ] && continue
+            if curl -fsSL --retry 3 --max-time 60 -A "Mozilla/5.0" -o "img/$name" "$url" && file --mime-type -b "img/$name" | grep -q '^image/'; then
+              echo "ok $name"
+            else
+              echo "$name $url" >> img/FAILED.txt; rm -f "img/$name"
+            fi
+          done <<'LIST'
+          collections-christmas-tile.jpg https://img.magnific.com/free-vector/merry-christmas-lettering-christmas-photo_23-2148380775.jpg
+          collections-christmas-logo.png https://i.postimg.cc/3xrLKr7m/CITYPNG-COM-Merry-Christmas-Red-Calligraphy-Text-Logo-FREE-PNG-1500x1500.png
+          collections-christmas-hero.jpg https://i.postimg.cc/jjJKb1n1/christmas-movie-posters-by-thekingblader995-dbw0c6n.jpg
+          collections-scooby-doo-tile.jpg https://static.posters.cz/image/750/396.jpg
+          collections-scooby-doo-hero.jpg https://imageservice.sky.com/uuid/63a586e1-7a53-4722-a2a7-1bea5116a5c7/background/700
+          collections-the-wizarding-world-tile.png https://i.postimg.cc/xj44xqMB/Wizarding-World-of-Harry-Potter-Tile.png
+          collections-the-wizarding-world-logo.png https://i.postimg.cc/pXgkWq8W/Wizarding-World-of-Harry-Potter-logo.png
+          collections-the-wizarding-world-hero.jpg https://i.postimg.cc/sg7mv79C/Harry-Potter-BG.jpg
+          collections-pixar-tile.jpg https://i.postimg.cc/5yrL2sh2/5440db5f-be91-4941-b1ba-4b4ea07b0f25.jpg
+          collections-pixar-logo.png https://i.postimg.cc/J0Y4Lsdk/Pixar-Logo.png
+          collections-pixar-hero.jpg https://i.postimg.cc/hj6yHJJv/Pixar-BG.jpg
+          collections-toy-story-tile.png https://i.postimg.cc/Rhn0Yn2j/Toy-Story-Tile.png
+          collections-toy-story-logo.png https://i.postimg.cc/d3T0fTgp/Toy-Story-Logo.png
+          collections-toy-story-hero.png https://i.postimg.cc/1XNzdNL1/Toy-Story-Hero.png
+          collections-dreamworks-tile.jpg https://i.postimg.cc/JnVNH8M5/882cf7a8-9aa6-4673-81c1-d3ed7a859e95.jpg
+          collections-dreamworks-logo.png https://i.postimg.cc/J4QCZCzG/Dream-Works-Logo.png
+          collections-dreamworks-hero.jpg https://i.postimg.cc/qqVzFhSX/Dream-Works-BG.jpg
+          collections-shrek-tile.png https://i.postimg.cc/BvqGF1pq/Shrek-Tile.png
+          collections-shrek-logo.png https://i.postimg.cc/ZqThNyHb/Shrek-Logo.png
+          collections-shrek-hero.jpg https://i.postimg.cc/8C1Vvr4D/Shrek-Hero.jpg
+          collections-how-to-train-your-dragon-tile.jpg https://i.postimg.cc/43Vvtm8c/Dragon-Tile.jpg
+          collections-how-to-train-your-dragon-logo.png https://i.postimg.cc/QM1g5H6T/Dragon-Logo.png
+          collections-how-to-train-your-dragon-hero.jpg https://i.postimg.cc/TPgjmpkW/Dragon-Hero.jpg
+          collections-lego-tile.jpg https://i.postimg.cc/2ybtc81m/Lego-Tile.jpg
+          collections-lego-logo.png https://i.postimg.cc/Y932rRRS/LEGO.png
+          collections-lego-hero.jpg https://i.postimg.cc/5yLh92bD/Lego-BG.jpg
+          collections-pirates-of-the-caribbean-tile.jpg https://i.postimg.cc/4xbkvk41/Piratesof-The-Caribbean-Tile.jpg
+          collections-pirates-of-the-caribbean-logo.png https://i.postimg.cc/2SFRdRjw/Piratesof-The-Caribbean-Logo.png
+          collections-pirates-of-the-caribbean-hero.jpg https://i.postimg.cc/y8X4h46y/Piratesof-The-Caribbean-BG.jpg
+          collections-middle-earth-tile.png https://i.postimg.cc/qvn2MrXq/Lo-TR-Tile.png
+          collections-middle-earth-logo.png https://i.postimg.cc/XYF97WcJ/Lo-TRLogo.png
+          collections-middle-earth-hero.jpg https://i.postimg.cc/BQRx0bFM/Lo-TR-BG.jpg
+          collections-star-wars-tile.jpg https://i.postimg.cc/vHK1D7bP/Star-Wars.jpg
+          collections-star-wars-logo.png https://i.postimg.cc/L6r64vPj/Star-Wars-Logo.png
+          collections-star-wars-hero.jpg https://i.postimg.cc/sDtDfKWJ/Star-Wars-BG.jpg
+          collections-back-to-the-future-tile.png https://i.postimg.cc/63FmJY5K/Backto-The-Future-Tile.png
+          collections-back-to-the-future-logo.png https://i.postimg.cc/nzNPb0cb/Backto-The-Future-Logo.png
+          collections-back-to-the-future-hero.jpg https://i.postimg.cc/C19QTmMW/Backto-The-Future-BG.jpg
+          collections-indiana-jones-tile.png https://i.postimg.cc/k5zCjN89/Indiana-Jones-Tile.png
+          collections-indiana-jones-logo.png https://i.postimg.cc/vmWxMmzF/Indiana-Jones-Logo.png
+          collections-indiana-jones-hero.jpg https://i.postimg.cc/jjmT86NV/Indiana-Jones-BG.jpg
+          collections-jurassic-world-tile.png https://i.postimg.cc/xCpJgLZJ/Jurassic-World-Tile.png
+          collections-jurassic-world-logo.webp https://i.postimg.cc/1zP9F4vn/vle-Ub-BFl-EGdxaazvz-BMo-Z5d-HDo-Y.webp
+          collections-jurassic-world-hero.jpg https://i.postimg.cc/W31qM55p/Jurassic-World-BG.jpg
+          collections-ghostbusters-tile.png https://i.postimg.cc/j5vJGHJb/Ghostbusters-Tile.png
+          collections-ghostbusters-logo.png https://i.postimg.cc/7htHck4W/e3ed004b-4969-4109-9c9d-aef29189c433-(1)-(1).png
+          collections-ghostbusters-hero.png https://i.postimg.cc/x8CbYXK9/Ghostbusters-BG.png
+          cartoons-saturday-morning-cartoons-tile.png https://i.postimg.cc/QxhttCDj/Saturday-Morning.png
+          cartoons-toon-disney-tile.png https://i.postimg.cc/GhKpsR30/Toon-Disney.png
+          cartoons-nickelodeon-tile.png https://i.postimg.cc/YqM9907w/nickelodeon.png
+          cartoons-looney-tunes-merrie-melodies-tile.png https://i.postimg.cc/X74JJqW4/Loony-Tunes.png
+          cartoons-hanna-barbera-tile.png https://i.postimg.cc/zX8BBvNN/Hanna-Barbera.png
+          streaming-netflix-tile.png https://i.postimg.cc/J4VLkCbT/Netflix-Kids-Tile2.png
+          streaming-netflix-hero.png https://i.postimg.cc/05YJYLRC/Netflix-Kids.png
+          streaming-netflix-focus.gif https://i.postimg.cc/mgm2h99c/bb74046420c4c992b8cabc6e667abe40.gif
+          streaming-prime-video-tile.png https://i.postimg.cc/9F5h7HGv/Prime-Kids-Tile2.png
+          streaming-prime-video-hero.png https://i.postimg.cc/WzwFsJ67/Amazon-Kids.png
+          streaming-prime-video-focus.gif https://media1.tenor.com/m/T7L_NCdPIvAAAAAC/prime-video.gif
+          streaming-paramount-tile.png https://i.postimg.cc/YqKHWB6c/Paramount-Kids-Tile2.png
+          streaming-paramount-hero.png https://i.postimg.cc/4NXHBBsz/Paramount-Kids.png
+          streaming-paramount-focus.gif https://i.postimg.cc/zBgJdPcF/Paramount.gif
+          streaming-disney-tile.png https://i.postimg.cc/SNFhMbWd/Disney-Kids-Tile2.png
+          streaming-disney-hero.png https://i.postimg.cc/Y0zGtmfd/Disney-Kids.png
+          streaming-disney-focus.gif https://i.postimg.cc/Y0Nt7Lk0/1775910668473-8e07b96b-4739-43d4-9475-f2aaeac8e259.gif
+          streaming-cartoon-network-tile.png https://i.postimg.cc/y6SK2v97/Gemini-Generated-Image-ut4pagut4pagut4p.png
+          streaming-cartoon-network-hero.png https://i.postimg.cc/3wwWJ4Vn/Cartoon-Network.png
+          streaming-cartoon-network-focus.gif https://i.postimg.cc/wxF8sZh1/Cartoon-Network.gif
+          streaming-apple-tv-tile.png https://i.postimg.cc/DykTX3qj/Apple-Kids-Tile2.png
+          streaming-apple-tv-hero.png https://i.postimg.cc/C5sBwfHv/Apple-Kids.png
+          streaming-apple-tv-focus.gif https://media1.tenor.com/m/1FiEEnGTgUcAAAAC/apple-appletv.gif
+          streaming-hbo-max-tile.png https://i.postimg.cc/rFXkr2SQ/HBOMax-Kids-Tile2.png
+          streaming-hbo-max-hero.png https://i.postimg.cc/7hnGqTM9/HBOKids.png
+          streaming-hbo-max-focus.gif https://media1.tenor.com/m/pjHZN-n1kvkAAAAC/hbo-max.gif
+          decades-1980s-tile.png https://i.postimg.cc/wMK3XBM2/1980s.png
+          decades-1990s-tile.png https://i.postimg.cc/gjvjNPLs/1990s.png
+          decades-2000s-tile.png https://i.postimg.cc/MHkX7GHd/2000s.png
+          decades-2010s-tile.png https://i.postimg.cc/ZnrnVhvj/2010s.png
+          decades-2020s-tile.png https://i.postimg.cc/pV8m2KcY/2020s.png
+          LIST
+          ls -la img; cat img/FAILED.txt
+      - uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: Add Nuvio kids art
+          file_pattern: img/*
